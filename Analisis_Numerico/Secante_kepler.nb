@@ -1,0 +1,505 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     22516,        497]
+NotebookOptionsPosition[     21954,        480]
+NotebookOutlinePosition[     22297,        495]
+CellTagsIndexPosition[     22254,        492]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Par\[AAcute]metros", " ", "del", " ", "problema"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"M", "=", "182.632"}], ";", 
+    RowBox[{"(*", 
+     RowBox[{"Anomal\[IAcute]a", " ", "media"}], "*)"}], 
+    RowBox[{"e", "=", "0.0167"}], ";", 
+    RowBox[{"(*", "Excentricidad", "*)"}], 
+    RowBox[{"tolerance", "=", 
+     RowBox[{"10", "^", 
+      RowBox[{"-", "6"}]}]}], ";", 
+    RowBox[{"(*", 
+     RowBox[{"Tolerancia", " ", "para", " ", "la", " ", "convergencia"}], 
+     "*)"}], 
+    RowBox[{"maxIterations", "=", "50"}], ";", 
+    RowBox[{"(*", 
+     RowBox[{"L\[IAcute]mite", " ", "de", " ", "iteraciones"}], "*)"}], 
+    RowBox[{"(*", 
+     RowBox[{"Funci\[OAcute]n", " ", "de", " ", "Kepler"}], "*)"}], 
+    RowBox[{
+     RowBox[{"f", "[", "E_", "]"}], ":=", 
+     RowBox[{"E", "-", 
+      RowBox[{"e", "*", 
+       RowBox[{"Sin", "[", "E", "]"}]}], "-", "M"}]}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "M\[EAcute]todo", " ", "de", " ", "la", " ", "secante", " ", "para", " ", 
+     "la", " ", "Ecuaci\[OAcute]n", " ", "de", " ", "Kepler"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"secantKepler", "[", 
+     RowBox[{"M_", ",", "e_", ",", "tolerance_", ",", "maxIterations_"}], 
+     "]"}], ":=", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Eprev", "=", "M"}], ",", 
+        RowBox[{"Ecurr", "=", 
+         RowBox[{"M", "+", "0.1"}]}], ",", 
+        RowBox[{"iterations", "=", 
+         RowBox[{"{", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "Eprev", ",", "Null"}], "}"}], "}"}]}], ",", 
+        "ENext", ",", "difference"}], "}"}], ",", 
+      RowBox[{
+       RowBox[{"Do", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"ENext", "=", 
+           RowBox[{"Ecurr", "-", 
+            RowBox[{
+             RowBox[{"f", "[", "Ecurr", "]"}], "*", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"Ecurr", "-", "Eprev"}], ")"}], "/", 
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{"f", "[", "Ecurr", "]"}], "-", 
+                RowBox[{"f", "[", "Eprev", "]"}]}], ")"}]}]}]}]}], ";", 
+          RowBox[{"(*", 
+           RowBox[{"Calcular", " ", "E_", 
+            RowBox[{"{", 
+             RowBox[{"n", "+", "1"}], "}"}], " ", "usando", " ", "secante"}], 
+           "*)"}], 
+          RowBox[{"difference", "=", 
+           RowBox[{"Abs", "[", 
+            RowBox[{"ENext", "-", "Ecurr"}], "]"}]}], ";", 
+          RowBox[{"(*", 
+           RowBox[{"Calcular", " ", "diferencia"}], "*)"}], 
+          RowBox[{"(*", 
+           RowBox[{
+           "Agregar", " ", "la", " ", "iteraci\[OAcute]n", " ", "a", " ", 
+            "la", " ", "lista"}], "*)"}], 
+          RowBox[{"AppendTo", "[", 
+           RowBox[{"iterations", ",", 
+            RowBox[{"{", 
+             RowBox[{"i", ",", "ENext", ",", "difference"}], "}"}]}], "]"}], 
+          ";", "\[IndentingNewLine]", 
+          RowBox[{"(*", 
+           RowBox[{"Verificar", " ", "convergencia"}], "*)"}], 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"difference", "<", "tolerance"}], ",", 
+            RowBox[{"Break", "[", "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+          RowBox[{"(*", 
+           RowBox[{
+           "Actualizar", " ", "valores", " ", "para", " ", "la", " ", 
+            "siguiente", " ", "iteraci\[OAcute]n"}], "*)"}], 
+          RowBox[{"Eprev", "=", "Ecurr"}], ";", "\[IndentingNewLine]", 
+          RowBox[{"Ecurr", "=", "ENext"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"i", ",", "maxIterations"}], "}"}]}], "]"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"{", 
+        RowBox[{"ENext", ",", "iterations"}], "}"}]}]}], " ", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Devolver", " ", "valor", " ", "final", " ", "de", " ", "E", " ", "y", 
+       " ", "lista", " ", "de", " ", "iteraciones"}], "*)"}], "]"}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Ejecutar", " ", "el", " ", "m\[EAcute]todo"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"Eresult", ",", "iterations"}], "}"}], "=", 
+     RowBox[{"secantKepler", "[", 
+      RowBox[{"M", ",", "e", ",", "tolerance", ",", "maxIterations"}], 
+      "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Graficar", " ", "la", " ", "convergencia"}], "*)"}], "\n", 
+   RowBox[{"ListLogPlot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Rest", "[", "iterations", "]"}], "[", 
+      RowBox[{"[", 
+       RowBox[{"All", ",", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", "3"}], "}"}]}], "]"}], "]"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Usar", " ", "n\[UAcute]mero", " ", "de", " ", "iteraci\[OAcute]n", " ",
+        "y", " ", "diferencia"}], "*)"}], 
+     RowBox[{"PlotMarkers", "\[Rule]", "Automatic"}], ",", 
+     RowBox[{"Joined", "\[Rule]", "True"}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+       "\"\<N\[UAcute]mero de Iteraci\[OAcute]n\>\"", ",", 
+        "\"\<|E_{n+1} - E_n|\>\""}], "}"}]}], ",", 
+     RowBox[{
+     "PlotLabel", "\[Rule]", 
+      "\"\<Convergencia del M\[EAcute]todo de la Secante para la Ecuaci\
+\[OAcute]n de Kepler\>\""}], ",", 
+     RowBox[{"GridLines", "\[Rule]", "Automatic"}]}], "]"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Mostrar", " ", "el", " ", "valor", " ", "final", " ", "de", " ", "E"}], 
+    "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Valor final de E: \>\"", ",", "Eresult"}], "]"}], ";"}], 
+   "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9402712864482775`*^9, 3.9402712912887955`*^9}, {
+  3.9403698031057673`*^9, 
+  3.940369820052292*^9}},ExpressionUUID->"28a621d8-9d21-4907-a580-\
+5aa985516e3c"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {{{}, {}, 
+     {RGBColor[0.368417, 0.506779, 0.709798], PointSize[
+      0.012833333333333334`], AbsoluteThickness[1.6], 
+      LineBox[{{1., 0.0330275443857045}, {2., -0.9423331423764953}, {
+       3., -2.402912904705786}, {4., -4.356548572786604}, {
+       5., -7.455593299599501}, {6., -12.677083126250631`}, {
+       7., -20.954936544289154`}}]}}, 
+    {RGBColor[0.368417, 0.506779, 0.709798], PointSize[0.012833333333333334`],
+      AbsoluteThickness[1.6], GeometricTransformationBox[InsetBox[
+       FormBox[
+        StyleBox[
+         GraphicsBox[
+          {EdgeForm[None], DiskBox[{0, 0}]}],
+         StripOnInput->False,
+         GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+           PointSize[0.012833333333333334`], 
+           RGBColor[0.368417, 0.506779, 0.709798], 
+           AbsoluteThickness[1.6]]}],
+        TraditionalForm], {0., 0.}, Automatic, Offset[6.272]], {{{1., 
+      0.0330275443857045}}, {{2., -0.9423331423764953}}, {{
+      3., -2.402912904705786}}, {{4., -4.356548572786604}}, {{
+      5., -7.455593299599501}}, {{6., -12.677083126250631`}}, {{
+      7., -20.954936544289154`}}}]}, {
+     {RGBColor[0.368417, 0.506779, 0.709798], PointSize[
+      0.012833333333333334`], AbsoluteThickness[1.6]}, {}}, {
+     {RGBColor[0.368417, 0.506779, 0.709798], PointSize[
+      0.012833333333333334`], AbsoluteThickness[1.6]}, {}}}, {{}, {}}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, -22.597363841551054`},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox["\"|E_{n+1} - E_n|\"", TraditionalForm], None}, {
+     FormBox["\"N\[UAcute]mero de Iteraci\[OAcute]n\"", TraditionalForm], 
+     None}},
+  FrameTicks->FrontEndValueCache[{{
+      Charting`ScaledTicks[{Log, Exp}], 
+      Charting`ScaledFrameTicks[{Log, Exp}]}, {
+     Automatic, Automatic}}, {{{{-18.420680743952367`, 
+        FormBox[
+         TemplateBox[{"10", 
+           RowBox[{"-", "8"}]}, "Superscript", SyntaxForm -> SuperscriptBox], 
+         TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-11.512925464970229`, 
+        FormBox[
+         TemplateBox[{"10", 
+           RowBox[{"-", "5"}]}, "Superscript", SyntaxForm -> SuperscriptBox], 
+         TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.605170185988091, 
+        FormBox[
+         TagBox[
+          InterpretationBox["\"0.01\"", 0.01, AutoDelete -> True], 
+          NumberForm[#, {
+            DirectedInfinity[1], 2}]& ], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-25.328436022934504`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-23.025850929940457`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-20.72326583694641, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-16.11809565095832, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-13.815510557964274`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-9.210340371976182, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-6.907755278982137, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.3025850929940455`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.302585092994046, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.995732273553991, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.4011973816621555`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}, {{-18.420680743952367`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-11.512925464970229`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.605170185988091, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-25.328436022934504`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-23.025850929940457`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-20.72326583694641, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-16.11809565095832, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-13.815510557964274`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-9.210340371976182, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-6.907755278982137, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.3025850929940455`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.302585092994046, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.995732273553991, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.4011973816621555`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}, {Automatic, Automatic}}],
+  GridLines->FrontEndValueCache[{Automatic, 
+     Charting`ScaledTickValues[{Log, Exp}]}, {
+    Automatic, {{-18.420680743952367`, 
+       Directive[
+        AbsoluteThickness[0.1]]}, {-11.512925464970229`, 
+       Directive[
+        AbsoluteThickness[0.1]]}, {-4.605170185988091, 
+       Directive[
+        AbsoluteThickness[0.1]]}}}],
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  Method->{
+   "OptimizePlotMarkers" -> True, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Exp[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Exp[#]& )[
+         Part[#, 2]]}& )}},
+  PlotLabel->FormBox[
+   "\"Convergencia del M\[EAcute]todo de la Secante para la Ecuaci\[OAcute]n \
+de Kepler\"", TraditionalForm],
+  PlotRange->{{0, 7.}, {-22.597363841551054`, 0.0330275443857045}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.02], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, 
+    Charting`ScaledTicks[{Log, Exp}]}]], "Output",
+ CellChangeTimes->{3.94027129363775*^9},
+ CellLabel->"Out[61]=",ImageCache->GraphicsData["CompressedBitmap", "\<\
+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\
+\>"],ExpressionUUID->"02ee26ca-b1b5-4277-80fc-f20450ae0994"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Valor final de E: \"\>", "\[InvisibleSpace]", 
+   "99.35343692253775`"}],
+  SequenceForm["Valor final de E: ", 99.35343692253775],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.940271293702737*^9},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[58]:=",ExpressionUUID->"77e745fd-344c-4af4-8b8f-f35eb47fb15f"]
+}, Open  ]]
+},
+WindowSize->{759, 813},
+WindowMargins->{{Automatic, 58}, {-5, Automatic}},
+FrontEndVersion->"12.0 para Microsoft Windows (64-bit) (April 8, 2019)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 5957, 152, 815, "Input",ExpressionUUID->"28a621d8-9d21-4907-a580-5aa985516e3c"],
+Cell[6540, 176, 15027, 290, 236, 7840, 172, "CachedBoxData", "BoxData", "Output",ExpressionUUID->"02ee26ca-b1b5-4277-80fc-f20450ae0994"],
+Cell[21570, 468, 368, 9, 22, "Print",ExpressionUUID->"77e745fd-344c-4af4-8b8f-f35eb47fb15f"]
+}, Open  ]]
+}
+]
+*)
+

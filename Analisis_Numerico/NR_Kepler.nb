@@ -1,0 +1,367 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     14345,        359]
+NotebookOptionsPosition[     13820,        342]
+NotebookOutlinePosition[     14166,        357]
+CellTagsIndexPosition[     14123,        354]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Par\[AAcute]metros", " ", "del", " ", "problema"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"M", "=", "182.632"}], ";", 
+    RowBox[{"(*", 
+     RowBox[{"Anomal\[IAcute]a", " ", "media"}], "*)"}], 
+    RowBox[{"e", "=", "0.0167"}], ";", 
+    RowBox[{"(*", "Excentricidad", "*)"}], 
+    RowBox[{"tolerance", "=", 
+     RowBox[{"10", "^", 
+      RowBox[{"-", "6"}]}]}], ";", 
+    RowBox[{"(*", 
+     RowBox[{"Tolerancia", " ", "para", " ", "la", " ", "convergencia"}], 
+     "*)"}], 
+    RowBox[{"maxIterations", "=", "50"}], ";", 
+    RowBox[{"(*", 
+     RowBox[{"L\[IAcute]mite", " ", "de", " ", "iteraciones"}], "*)"}], 
+    RowBox[{"(*", 
+     RowBox[{
+      RowBox[{
+      "Funci\[OAcute]n", " ", "del", " ", "m\[EAcute]todo", " ", "de", " ", 
+       "Newton"}], "-", "Raphson"}], "*)"}], 
+    RowBox[{
+     RowBox[{"newtonRaphsonKepler", "[", 
+      RowBox[{"M_", ",", "e_", ",", "tolerance_", ",", "maxIterations_"}], 
+      "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"E", "=", "M"}], ",", 
+         RowBox[{"iterations", "=", 
+          RowBox[{"{", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "M", ",", "Null"}], "}"}], "}"}]}], ",", 
+         "ENext", ",", "difference"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"Do", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"ENext", "=", 
+            RowBox[{"E", "-", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"E", "-", 
+                RowBox[{"e", "*", 
+                 RowBox[{"Sin", "[", "E", "]"}]}], "-", "M"}], ")"}], "/", 
+              RowBox[{"(", 
+               RowBox[{"1", "-", 
+                RowBox[{"e", "*", 
+                 RowBox[{"Cos", "[", "E", "]"}]}]}], ")"}]}]}]}], ";", 
+           RowBox[{"(*", 
+            RowBox[{"Calcular", " ", "E_", 
+             RowBox[{"{", 
+              RowBox[{"n", "+", "1"}], "}"}]}], "*)"}], 
+           RowBox[{"difference", "=", 
+            RowBox[{"Abs", "[", 
+             RowBox[{"ENext", "-", "E"}], "]"}]}], ";", 
+           RowBox[{"(*", 
+            RowBox[{"Calcular", " ", "diferencia"}], "*)"}], 
+           RowBox[{"(*", 
+            RowBox[{
+            "Agregar", " ", "la", " ", "iteraci\[OAcute]n", " ", "a", " ", 
+             "la", " ", "lista"}], "*)"}], 
+           RowBox[{"AppendTo", "[", 
+            RowBox[{"iterations", ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "ENext", ",", "difference"}], "}"}]}], "]"}], 
+           ";", "\[IndentingNewLine]", 
+           RowBox[{"(*", 
+            RowBox[{"Verificar", " ", "convergencia"}], "*)"}], 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"difference", "<", "tolerance"}], ",", 
+             RowBox[{"Break", "[", "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+           RowBox[{"(*", 
+            RowBox[{
+            "Actualizar", " ", "E", " ", "para", " ", "la", " ", "siguiente", 
+             " ", "iteraci\[OAcute]n"}], "*)"}], 
+           RowBox[{"E", "=", "ENext"}]}], ",", 
+          RowBox[{"{", 
+           RowBox[{"i", ",", "maxIterations"}], "}"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"{", 
+         RowBox[{"E", ",", "iterations"}], "}"}]}]}], " ", 
+      RowBox[{"(*", 
+       RowBox[{
+       "Devolver", " ", "valor", " ", "final", " ", "de", " ", "E", " ", "y", 
+        " ", "lista", " ", "de", " ", "iteraciones"}], "*)"}], "]"}]}]}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Ejecutar", " ", "el", " ", "m\[EAcute]todo"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"Eresult", ",", "iterations"}], "}"}], "=", 
+     RowBox[{"newtonRaphsonKepler", "[", 
+      RowBox[{"M", ",", "e", ",", "tolerance", ",", "maxIterations"}], 
+      "]"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Graficar", " ", "la", " ", "convergencia"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"ListLogPlot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Rest", "[", "iterations", "]"}], "[", 
+      RowBox[{"[", 
+       RowBox[{"All", ",", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", "3"}], "}"}]}], "]"}], "]"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+      "Usar", " ", "n\[UAcute]mero", " ", "de", " ", "iteraci\[OAcute]n", " ",
+        "y", " ", "diferencia"}], "*)"}], 
+     RowBox[{"PlotMarkers", "\[Rule]", "Automatic"}], ",", 
+     RowBox[{"Joined", "\[Rule]", "True"}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+       "\"\<N\[UAcute]mero de Iteraci\[OAcute]n\>\"", ",", 
+        "\"\<|E_{n+1} - E_n|\>\""}], "}"}]}], ",", 
+     RowBox[{
+     "PlotLabel", "\[Rule]", 
+      "\"\<Convergencia del M\[EAcute]todo de Newton-Raphson para la Ecuaci\
+\[OAcute]n de Kepler\>\""}], ",", 
+     RowBox[{"GridLines", "\[Rule]", "Automatic"}]}], "]"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Mostrar", " ", "el", " ", "valor", " ", "final", " ", "de", " ", "E"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Valor final de E: \>\"", ",", "Eresult"}], "]"}], ";"}], 
+   "\n"}]}]], "Input",
+ CellChangeTimes->{{3.940271226300638*^9, 3.9402712368973627`*^9}, {
+  3.940369267072013*^9, 
+  3.940369287466653*^9}},ExpressionUUID->"a8a03c68-0959-4232-b42c-\
+8173b31b8e6d"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {{{}, {}, 
+     {RGBColor[0.368417, 0.506779, 0.709798], PointSize[
+      0.012833333333333334`], AbsoluteThickness[1.6], 
+      LineBox[{{1., -0.11178117197665964`}, {2., -1.4941538132192282`}, {
+       3., -3.7721229554497686`}, {4., -8.35507006845651}, {
+       5., -17.52699534248188}}]}}, 
+    {RGBColor[0.368417, 0.506779, 0.709798], PointSize[0.012833333333333334`],
+      AbsoluteThickness[1.6], GeometricTransformationBox[InsetBox[
+       FormBox[
+        StyleBox[
+         GraphicsBox[
+          {EdgeForm[None], DiskBox[{0, 0}]}],
+         StripOnInput->False,
+         GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+           PointSize[0.012833333333333334`], 
+           RGBColor[0.368417, 0.506779, 0.709798], 
+           AbsoluteThickness[1.6]]}],
+        TraditionalForm], {0., 0.}, Automatic, Offset[6.272]], {{{
+      1., -0.11178117197665964`}}, {{2., -1.4941538132192282`}}, {{
+      3., -3.7721229554497686`}}, {{4., -8.35507006845651}}, {{
+      5., -17.52699534248188}}}]}, {
+     {RGBColor[0.368417, 0.506779, 0.709798], PointSize[
+      0.012833333333333334`], AbsoluteThickness[1.6]}, {}}, {
+     {RGBColor[0.368417, 0.506779, 0.709798], PointSize[
+      0.012833333333333334`], AbsoluteThickness[1.6]}, {}}}, {{}, {}}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0.916666666666667, -18.889834683184503`},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox["\"|E_{n+1} - E_n|\"", TraditionalForm], None}, {
+     FormBox["\"N\[UAcute]mero de Iteraci\[OAcute]n\"", TraditionalForm], 
+     None}},
+  FrameTicks->FrontEndValueCache[{{
+      Charting`ScaledTicks[{Log, Exp}], 
+      Charting`ScaledFrameTicks[{Log, Exp}]}, {
+     Automatic, Automatic}}, {{{{-16.11809565095832, 
+        FormBox[
+         TemplateBox[{"10", 
+           RowBox[{"-", "7"}]}, "Superscript", SyntaxForm -> SuperscriptBox], 
+         TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-11.512925464970229`, 
+        FormBox[
+         TemplateBox[{"10", 
+           RowBox[{"-", "5"}]}, "Superscript", SyntaxForm -> SuperscriptBox], 
+         TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-6.907755278982137, 
+        FormBox["0.001`", TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.3025850929940455`, 
+        FormBox[
+         TagBox[
+          InterpretationBox["\"0.100\"", 0.1, AutoDelete -> True], 
+          NumberForm[#, {
+            DirectedInfinity[1], 3}]& ], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-20.72326583694641, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-18.420680743952367`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-13.815510557964274`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-9.210340371976182, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.605170185988091, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.302585092994046, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.70805020110221, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.995732273553991, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}, {{-16.11809565095832, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-11.512925464970229`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-6.907755278982137, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.3025850929940455`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-20.72326583694641, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-18.420680743952367`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-13.815510557964274`, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-9.210340371976182, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.605170185988091, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.302585092994046, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.70805020110221, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.995732273553991, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}, {Automatic, Automatic}}],
+  GridLines->FrontEndValueCache[{Automatic, 
+     Charting`ScaledTickValues[{Log, Exp}]}, {Automatic, {{-16.11809565095832, 
+       Directive[
+        AbsoluteThickness[0.1]]}, {-11.512925464970229`, 
+       Directive[
+        AbsoluteThickness[0.1]]}, {-6.907755278982137, 
+       Directive[
+        AbsoluteThickness[0.1]]}, {-2.3025850929940455`, 
+       Directive[
+        AbsoluteThickness[0.1]]}}}],
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  Method->{
+   "OptimizePlotMarkers" -> True, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Exp[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Exp[#]& )[
+         Part[#, 2]]}& )}},
+  PlotLabel->FormBox[
+   "\"Convergencia del M\[EAcute]todo de Newton-Raphson para la Ecuaci\
+\[OAcute]n de Kepler\"", TraditionalForm],
+  PlotRange->{{0.916666666666667, 
+   5.}, {-18.889834683184503`, -0.11178117197665964`}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.02], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, 
+    Charting`ScaledTicks[{Log, Exp}]}]], "Output",
+ CellChangeTimes->{{3.940271228286408*^9, 3.940271238971961*^9}},
+ CellLabel->"Out[56]=",ExpressionUUID->"b3cf9e96-ea6a-48df-8443-b345ecf9976e"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Valor final de E: \"\>", "\[InvisibleSpace]", 
+   "99.35343689809653`"}],
+  SequenceForm["Valor final de E: ", 99.35343689809653],
+  Editable->False]], "Print",
+ CellChangeTimes->{{3.9402712284347134`*^9, 3.940271239027854*^9}},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[54]:=",ExpressionUUID->"42c78913-de0e-4579-be50-daba34731a48"]
+}, Open  ]]
+},
+WindowSize->{759, 813},
+WindowMargins->{{Automatic, 217}, {-161, Automatic}},
+FrontEndVersion->"12.0 para Microsoft Windows (64-bit) (April 8, 2019)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 5498, 143, 776, "Input",ExpressionUUID->"a8a03c68-0959-4232-b42c-8173b31b8e6d"],
+Cell[6081, 167, 7326, 161, 237, "Output",ExpressionUUID->"b3cf9e96-ea6a-48df-8443-b345ecf9976e"],
+Cell[13410, 330, 394, 9, 22, "Print",ExpressionUUID->"42c78913-de0e-4579-be50-daba34731a48"]
+}, Open  ]]
+}
+]
+*)
+
